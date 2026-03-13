@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 1rem;
+
+    /* Sky blue primary */
+    --background: 0.98 0.008 220;
+    --foreground: 0.18 0.03 250;
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.03 250;
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.03 250;
+
+    /* Deep navy blue primary */
+    --primary: 0.28 0.08 255;
+    --primary-foreground: 0.98 0 0;
+
+    /* Warm yellow secondary */
+    --secondary: 0.92 0.12 85;
+    --secondary-foreground: 0.18 0.03 250;
+
+    /* Light blue muted */
+    --muted: 0.93 0.03 220;
+    --muted-foreground: 0.45 0.04 240;
+
+    /* Pastel accent */
+    --accent: 0.88 0.08 190;
+    --accent-foreground: 0.18 0.03 250;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.88 0.02 220;
+    --input: 0.88 0.02 220;
+    --ring: 0.55 0.12 255;
+
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.145 0 0;
+    --sidebar-primary: 0.205 0 0;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.97 0 0;
+    --sidebar-accent-foreground: 0.205 0 0;
+    --sidebar-border: 0.922 0 0;
+    --sidebar-ring: 0.708 0 0;
+
+    /* Custom site tokens */
+    --star-yellow: 0.88 0.18 85;
+    --sky-blue: 0.72 0.12 230;
+    --navy: 0.22 0.07 260;
+    --mint: 0.9 0.06 175;
+    --whatsapp: 0.56 0.18 148;
+  }
+
+  * {
+    @apply border-border;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Nunito', sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-star-yellow {
+    color: oklch(var(--star-yellow));
+  }
+  .bg-star-yellow {
+    background-color: oklch(var(--star-yellow));
+  }
+  .text-navy {
+    color: oklch(var(--navy));
+  }
+  .bg-navy {
+    background-color: oklch(var(--navy));
+  }
+  .bg-sky {
+    background-color: oklch(var(--sky-blue) / 0.12);
+  }
+  .bg-mint {
+    background-color: oklch(var(--mint) / 0.2);
+  }
+  .text-whatsapp {
+    color: oklch(var(--whatsapp));
+  }
+  .bg-whatsapp {
+    background-color: oklch(var(--whatsapp));
+  }
+  .shadow-warm {
+    box-shadow: 0 4px 24px 0 oklch(var(--sky-blue) / 0.15);
+  }
+  .shadow-card {
+    box-shadow: 0 2px 16px 0 oklch(var(--navy) / 0.08);
+  }
+
+  /* Hero background — single image, zoomed out on mobile */
+  .hero-section {
+    background-image: url('/assets/uploads/hero-2.jpg');
+    background-size: 110% auto;
+    background-position: center top;
+    background-repeat: no-repeat;
+  }
+  @media (min-width: 640px) {
+    .hero-section {
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+  }
+
+  /* Moving bright rainbow gradient for "Shine Bright" text — faster, vivid colors */
+  @keyframes rainbowShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .text-rainbow {
+    background: linear-gradient(
+      90deg,
+      #ff3366,
+      #ff6600,
+      #ffcc00,
+      #33cc33,
+      #00aaff,
+      #9933ff,
+      #ff3366
+    );
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: rainbowShift 3s linear infinite;
+  }
+
+  /* Flat (no 3D depth) button styles */
+  .btn-flat-call {
+    background: linear-gradient(135deg, #a8d8f0 0%, #5baee8 60%, #3a8fd4 100%);
+    box-shadow: 0 4px 16px rgba(58,143,212,0.3);
+    border: 1px solid #4fa0e0;
+    transition: opacity 0.15s, transform 0.15s;
+  }
+  .btn-flat-call:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+  .btn-flat-call:active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .btn-flat-whatsapp {
+    background: linear-gradient(135deg, #80e8a0 0%, #25d366 60%, #1aad55 100%);
+    box-shadow: 0 4px 16px rgba(37,211,102,0.3);
+    border: 1px solid #20c05a;
+    transition: opacity 0.15s, transform 0.15s;
+  }
+  .btn-flat-whatsapp:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+  .btn-flat-whatsapp:active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .btn-flat-linkedin {
+    background: linear-gradient(135deg, #70a8dc 0%, #0A66C2 60%, #074d99 100%);
+    box-shadow: 0 4px 16px rgba(10,102,194,0.3);
+    border: 1px solid #0958aa;
+    transition: opacity 0.15s, transform 0.15s;
+  }
+  .btn-flat-linkedin:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+  .btn-flat-linkedin:active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
